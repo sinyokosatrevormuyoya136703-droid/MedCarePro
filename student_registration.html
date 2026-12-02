@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-header h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 5px rgba(41, 128, 185, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #444;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+            min-height: 16px;
+            font-weight: 500;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 11px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #219653;
+        }
+
+        .btn-reset {
+            background-color: #7f8c8d;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #636e72;
+        }
+
+        .success-box {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 14px;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2>Student Registration Form</h2>
+        <p>Please enter your information below</p>
+    </div>
+
+    <!-- Success Message Alert -->
+    <div id="successBox" class="success-box"></div>
+
+    <form id="studentForm" onsubmit="return validateForm(event)" novalidate>
+        <!-- 1. Enrollment Number -->
+        <div class="form-group">
+            <label for="enrollment">Enrollment Number</label>
+            <input type="text" id="enrollment" placeholder="e.g., 21012011001">
+            <span class="error-msg" id="enrollmentError"></span>
+        </div>
+
+        <!-- 2. Student Name -->
+        <div class="form-group">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" placeholder="e.g., John Doe">
+            <span class="error-msg" id="nameError"></span>
+        </div>
+
+        <!-- 3. Email ID -->
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" placeholder="e.g., student@example.com">
+            <span class="error-msg" id="emailError"></span>
+        </div>
+
+        <!-- 4. Password -->
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 6 characters">
+            <span class="error-msg" id="passwordError"></span>
+        </div>
+
+        <!-- 5. Confirm Password -->
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter password">
+            <span class="error-msg" id="confirmPasswordError"></span>
+        </div>
+
+        <!-- 6. Phone Number -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number">
+            <span class="error-msg" id="phoneError"></span>
+        </div>
+
+        <!-- 7. Address -->
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" placeholder="Enter full postal address"></textarea>
+            <span class="error-msg" id="addressError"></span>
+        </div>
+
+        <!-- 8. Gender -->
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="gender" value="Male"> Male
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="gender" value="Female"> Female
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="gender" value="Other"> Other
+                </label>
+            </div>
+            <span class="error-msg" id="genderError"></span>
+        </div>
+
+        <!-- 9. Choices of Branch -->
+        <div class="form-group">
+            <label for="branch">Choice of Branch</label>
+            <select id="branch">
+                <option value="">-- Select Branch --</option>
+                <option value="Computer Engineering">Computer Engineering</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & Communication">Electronics & Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+            <span class="error-msg" id="branchError"></span>
+        </div>
+
+        <!-- Submit & Reset Buttons -->
+        <div class="btn-container">
+            <button type="submit" class="btn btn-submit">Submit</button>
+            <button type="reset" class="btn btn-reset" onclick="resetErrors()">Reset</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function validateForm(event) {
+        event.preventDefault();
+
+        let isValid = true;
+
+        // Clear existing errors
+        resetErrors();
+
+        // 1. Enrollment Number Validation
+        let enrollment = document.getElementById("enrollment").value.trim();
+        let enrollRegex = /^\d{8,15}$/;
+        if (enrollment === "") {
+            showError("enrollmentError", "Enrollment number is required.");
+            isValid = false;
+        } else if (!enrollRegex.test(enrollment)) {
+            showError("enrollmentError", "Enrollment number must be 8 to 15 digits.");
+            isValid = false;
+        }
+
+        // 2. Name Validation
+        let name = document.getElementById("name").value.trim();
+        let nameRegex = /^[A-Za-z\s]{3,50}$/;
+        if (name === "") {
+            showError("nameError", "Name is required.");
+            isValid = false;
+        } else if (!nameRegex.test(name)) {
+            showError("nameError", "Name must contain letters only (minimum 3 characters).");
+            isValid = false;
+        }
+
+        // 3. Email Validation
+        let email = document.getElementById("email").value.trim();
+        let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (email === "") {
+            showError("emailError", "Email ID is required.");
+            isValid = false;
+        } else if (!emailRegex.test(email)) {
+            showError("emailError", "Enter a valid email address (e.g., student@mail.com).");
+            isValid = false;
+        }
+
+        // 4. Password Validation
+        let password = document.getElementById("password").value;
+        if (password === "") {
+            showError("passwordError", "Password is required.");
+            isValid = false;
+        } else if (password.length < 6) {
+            showError("passwordError", "Password must be at least 6 characters long.");
+            isValid = false;
+        }
+
+        // 5. Confirm Password Validation
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        if (confirmPassword === "") {
+            showError("confirmPasswordError", "Please confirm your password.");
+            isValid = false;
+        } else if (confirmPassword !== password) {
+            showError("confirmPasswordError", "Passwords do not match.");
+            isValid = false;
+        }
+
+        // 6. Phone Number Validation
+        let phone = document.getElementById("phone").value.trim();
+        let phoneRegex = /^[6-9]\d{9}$/;
+        if (phone === "") {
+            showError("phoneError", "Phone number is required.");
+            isValid = false;
+        } else if (!phoneRegex.test(phone)) {
+            showError("phoneError", "Enter a valid 10-digit mobile number.");
+            isValid = false;
+        }
+
+        // 7. Address Validation
+        let address = document.getElementById("address").value.trim();
+        if (address === "") {
+            showError("addressError", "Address is required.");
+            isValid = false;
+        } else if (address.length < 10) {
+            showError("addressError", "Address must be at least 10 characters long.");
+            isValid = false;
+        }
+
+        // 8. Gender Validation
+        let gender = document.querySelector('input[name="gender"]:checked');
+        if (!gender) {
+            showError("genderError", "Please select your gender.");
+            isValid = false;
+        }
+
+        // 9. Choice of Branch Validation
+        let branch = document.getElementById("branch").value;
+        if (branch === "") {
+            showError("branchError", "Please select a branch.");
+            isValid = false;
+        }
+
+        // If everything is valid
+        if (isValid) {
+            let successBox = document.getElementById("successBox");
+            successBox.innerHTML = "Registration Successful! All student data is valid.";
+            successBox.style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        return isValid;
+    }
+
+    function showError(elementId, message) {
+        document.getElementById(elementId).innerText = message;
+    }
+
+    function resetErrors() {
+        let errorElements = document.getElementsByClassName("error-msg");
+        for (let i = 0; i < errorElements.length; i++) {
+            errorElements[i].innerText = "";
+        }
+        document.getElementById("successBox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

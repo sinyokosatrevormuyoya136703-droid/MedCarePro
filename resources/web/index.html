@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Pro — Smart Hospital & Clinic Management System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="login-wrapper">
+        <div class="login-card">
+            <div class="brand-logo">🏥</div>
+            <h1>MedCare Pro</h1>
+            <p class="subtitle">Smart Hospital &amp; Clinic Management System</p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" value="admin" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" value="admin123" placeholder="Enter password" required>
+                </div>
+                <div id="loginError" class="error-banner hidden"></div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In to Portal</button>
+                <button type="button" id="demoFillBtn" class="btn btn-secondary btn-block">Use Demo Credentials (admin / admin123)</button>
+            </form>
+            <div class="login-footer">
+                <span>Powered by Java 21 • JDBC 4.0 • SQLite / MySQL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD VIEW -->
+    <div id="dashboardView" class="app-shell hidden">
+        <header class="topbar">
+            <div class="topbar-brand">
+                <span class="topbar-icon">🏥</span>
+                <div>
+                    <div class="topbar-title">MedCare Pro</div>
+                    <div class="topbar-sub">Smart Healthcare Information System (Live Web Portal)</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span id="dbBadge" class="badge badge-info">JDBC: SQLite</span>
+                <span id="userBadge" class="user-pill">👤 Admin</span>
+                <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+            </div>
+        </header>
+
+        <nav class="tabs-bar">
+            <button class="tab-btn active" data-tab="patients">👥 Patients</button>
+            <button class="tab-btn" data-tab="doctors">👨‍⚕️ Doctors</button>
+            <button class="tab-btn" data-tab="appointments">📅 Appointments</button>
+            <button class="tab-btn" data-tab="billing">💳 Billing &amp; Invoices</button>
+            <button class="tab-btn" data-tab="reports">📊 Reports &amp; Analytics</button>
+        </nav>
+
+        <main class="content-area">
+            <!-- PATIENTS TAB -->
+            <section id="tab-patients" class="tab-panel active">
+                <div class="panel-header">
+                    <h2>Patients Management</h2>
+                    <div class="panel-actions">
+                        <input type="text" id="patientSearch" class="search-input" placeholder="Search name, phone, blood group...">
+                        <button id="patientSearchBtn" class="btn btn-outline">Search</button>
+                        <button id="addPatientBtn" class="btn btn-primary">+ Add Patient</button>
+                        <button id="exportPatientsBtn" class="btn btn-outline">Export CSV</button>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Blood Group</th>
+                                <th>Address</th>
+                                <th>Medical History</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DOCTORS TAB -->
+            <section id="tab-doctors" class="tab-panel">
+                <div class="panel-header">
+                    <h2>Doctors Directory</h2>
+                    <div class="panel-actions">
+                        <button id="addDoctorBtn" class="btn btn-primary">+ Add Doctor</button>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Doctor Name</th>
+                                <th>Specialization</th>
+                                <th>Qualification</th>
+                                <th>Phone</th>
+                                <th>Fee (₹)</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctorsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- APPOINTMENTS TAB -->
+            <section id="tab-appointments" class="tab-panel">
+                <div class="panel-header">
+                    <h2>Appointments Schedule</h2>
+                    <div class="panel-actions">
+                        <select id="appointmentFilter" class="select-input">
+                            <option value="ALL">All Statuses</option>
+                            <option value="SCHEDULED">Scheduled</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                        <button id="bookAppointmentBtn" class="btn btn-primary">+ Book Appointment</button>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient Name</th>
+                                <th>Doctor Name</th>
+                                <th>Specialization</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- BILLING TAB -->
+            <section id="tab-billing" class="tab-panel">
+                <div class="panel-header">
+                    <h2>Billing &amp; Invoices</h2>
+                    <div class="panel-actions">
+                        <button id="createBillBtn" class="btn btn-primary">+ Generate Invoice</button>
+                        <button id="exportBillsBtn" class="btn btn-outline">Export Bills CSV</button>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bill ID</th>
+                                <th>Patient Name</th>
+                                <th>Consult (₹)</th>
+                                <th>Treatment (₹)</th>
+                                <th>Medicine (₹)</th>
+                                <th>Discount (₹)</th>
+                                <th>Total (₹)</th>
+                                <th>Mode</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REPORTS TAB -->
+            <section id="tab-reports" class="tab-panel">
+                <div class="panel-header">
+                    <h2>Executive Analytics &amp; Hospital Reports</h2>
+                    <div class="panel-actions">
+                        <button id="refreshMetricsBtn" class="btn btn-outline">Refresh Metrics</button>
+                    </div>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-label">👥 Total Patients</div>
+                        <div class="kpi-value" id="kpiPatients">0</div>
+                    </div>
+                    <div class="kpi-card kpi-teal">
+                        <div class="kpi-label">👨‍⚕️ Registered Doctors</div>
+                        <div class="kpi-value" id="kpiDoctors">0</div>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <div class="kpi-label">📅 Pending Appointments</div>
+                        <div class="kpi-value" id="kpiAppointments">0</div>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-label">💰 Total Revenue</div>
+                        <div class="kpi-value" id="kpiRevenue">₹ 0.00</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>System Architecture &amp; Technical Summary</h3>
+                    <ul>
+                        <li><strong>Course:</strong> 3EV3 – Advanced Java Technology (AJT) Mini Project (A.Y. 2026-27)</li>
+                        <li><strong>Dual Presentation Layer:</strong> Java Swing Desktop GUI (FlatLaf) + Embedded Java HTTP Web Portal (HTML5/CSS3/JS)</li>
+                        <li><strong>Data Access Tier:</strong> Core JDBC 4.0 with Parameterized <code>PreparedStatement</code> queries following the DAO pattern</li>
+                        <li><strong>Database Engines:</strong> Zero-configuration SQLite (default) and MySQL Server interoperability via <code>db.properties</code></li>
+                        <li><strong>Security:</strong> Role-based authentication and SQL-Injection-safe parameterized database operations</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL BACKDROP -->
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button id="modalCloseBtn" class="modal-close">&times;</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

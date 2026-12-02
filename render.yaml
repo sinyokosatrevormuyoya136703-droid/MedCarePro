@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: medcare-pro-ajt
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_TYPE
+        value: sqlite
